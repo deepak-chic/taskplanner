@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign up — Student Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="auth-brand__logo" aria-hidden="true">📚</span>
+        <div>
+          <h1 class="auth-brand__title">Study Planner</h1>
+          <p class="auth-brand__sub">Create your account</p>
+        </div>
+      </div>
+      <h2 class="auth-heading">Sign up</h2>
+      <p class="auth-lead">Name, email, password, and pick an avatar.</p>
+
+      <div class="auth-error" id="authError" hidden></div>
+
+      <form class="auth-form" id="signupForm" novalidate>
+        <label class="field">
+          <span class="field__label">Full name</span>
+          <input type="text" name="name" class="field__input" required maxlength="80" autocomplete="name" placeholder="Alex Student" />
+        </label>
+        <label class="field">
+          <span class="field__label">Email</span>
+          <input type="email" name="email" class="field__input" required autocomplete="email" placeholder="you@school.edu" />
+        </label>
+        <label class="field">
+          <span class="field__label">Profile login code</span>
+          <input
+            type="password"
+            name="profilePin"
+            class="field__input pin-input"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="6"
+            minlength="6"
+            required
+            autocomplete="off"
+            placeholder="6 digits"
+            aria-describedby="pinHintSignup"
+          />
+        </label>
+        <label class="field">
+          <span class="field__label">Confirm profile login code</span>
+          <input
+            type="password"
+            name="profilePinConfirm"
+            class="field__input pin-input"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="6"
+            minlength="6"
+            required
+            autocomplete="off"
+            placeholder="6 digits"
+          />
+        </label>
+        <p class="auth-lead" id="pinHintSignup" style="margin-top: -0.25rem; font-size: 0.88rem; color: var(--text-muted, #64748b)">
+          6-digit code to unlock this profile after sign-in (numbers only).
+        </p>
+
+        <label class="field">
+          <span class="field__label">Password</span>
+          <div class="password-field">
+            <input type="password" name="password" class="field__input field__input--password" required minlength="4" autocomplete="new-password" />
+            <button type="button" class="password-toggle" aria-label="Show password" title="Show password" aria-pressed="false">
+              <svg class="password-toggle__eye-open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg class="password-toggle__eye-off" hidden xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+              </svg>
+            </button>
+          </div>
+        </label>
+
+        <div class="field">
+          <span class="avatar-picker__label">Choose avatar</span>
+          <div class="avatar-picker__grid" id="avatarGrid" role="group" aria-label="Avatar choices"></div>
+          <input type="hidden" name="avatar" id="avatarInput" value="📚" />
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--block">Create account</button>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account? <a href="login.html">Log in</a>
+      </p>
+    </div>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/auth-password-toggle.js"></script>
+  <script src="js/auth-signup.js"></script>
+</body>
+</html>

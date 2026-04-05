@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Set login code — Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/profiles.css" />
+</head>
+<body class="profiles-body">
+  <div class="profiles-page" style="max-width: 420px">
+    <header class="profiles-header">
+      <h1 class="profiles-header__title">Set login code</h1>
+      <p class="profiles-header__sub" id="setCodeSub">This profile needs a 6-digit code before you can use the app.</p>
+    </header>
+
+    <div class="profiles-error" id="setCodeErr" hidden></div>
+
+    <div class="profiles-add" style="border-style: solid">
+      <form id="setCodeForm" class="auth-form" style="margin: 0">
+        <label class="field">
+          <span class="field__label">New login code</span>
+          <input
+            type="password"
+            id="setCodeNew"
+            class="field__input profile-pin-input"
+            inputmode="numeric"
+            maxlength="6"
+            required
+            autocomplete="off"
+            placeholder="••••••"
+          />
+        </label>
+        <label class="field">
+          <span class="field__label">Confirm code</span>
+          <input
+            type="password"
+            id="setCodeConfirm"
+            class="field__input profile-pin-input"
+            inputmode="numeric"
+            maxlength="6"
+            required
+            autocomplete="off"
+            placeholder="••••••"
+          />
+        </label>
+        <button type="submit" class="btn btn--primary btn--block" style="margin-top: 1rem">Save and continue</button>
+      </form>
+    </div>
+
+    <div class="set-code-footer">
+      <button type="button" class="set-code-back-btn" id="setCodeBackProfiles">
+        ← Back to profile selection
+      </button>
+    </div>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/set-profile-code.js"></script>
+</body>
+</html>

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+    <span class="menu-toggle__bar"></span>
+    <span class="menu-toggle__bar"></span>
+    <span class="menu-toggle__bar"></span>
+  </button>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo" aria-hidden="true">📚</span>
+        <div>
+          <strong class="sidebar__title">Study Planner</strong>
+          <p class="sidebar__tagline">Group tasks</p>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <button type="button" class="nav-item is-active" data-view="dashboard" aria-current="page">
+          <span class="nav-item__icon" aria-hidden="true">◉</span>
+          Dashboard
+        </button>
+        <button type="button" class="nav-item" data-view="myTasks">
+          <span class="nav-item__icon" aria-hidden="true">✓</span>
+          My Tasks
+        </button>
+        <button type="button" class="nav-item" data-view="groupTasks">
+          <span class="nav-item__icon" aria-hidden="true">👥</span>
+          Group tasks
+        </button>
+        <button type="button" class="nav-item" data-view="members">
+          <span class="nav-item__icon" aria-hidden="true">👥</span>
+          Members
+        </button>
+        <button type="button" class="nav-item" data-view="leaderboard">
+          <span class="nav-item__icon" aria-hidden="true">🏆</span>
+          Leaderboard
+        </button>
+        <button type="button" class="nav-item" data-view="profile">
+          <span class="nav-item__icon" aria-hidden="true">⚙</span>
+          Profile
+        </button>
+        <button type="button" class="nav-item" data-view="switchProfile" id="btnSwitchProfile" title="Choose another profile">
+          <span class="nav-item__icon" aria-hidden="true">⇄</span>
+          Switch profile
+        </button>
+        <button type="button" class="nav-item" data-view="recycleBin">
+          <span class="nav-item__icon" aria-hidden="true">🗑</span>
+          Recycle Bin
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <p class="sidebar__hint">Stored locally in your browser.</p>
+        <button type="button" class="btn-logout" id="btnLogout">Log out</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <main class="main">
+      <!-- Dashboard -->
+      <section class="view view--dashboard is-visible" id="view-dashboard" aria-labelledby="dash-heading">
+        <header class="page-header">
+          <div class="page-header__main">
+            <div class="page-header__titles">
+              <h1 class="page-header__title" id="dash-heading">Dashboard</h1>
+              <p class="page-header__subtitle">Group tasks — everyone in your group sees the same list</p>
+            </div>
+            <div class="header-user" id="headerUserDash" aria-label="Your profile">
+              <div class="header-user__avatar" id="headerAvatarDash"></div>
+              <div class="header-user__text">
+                <div class="header-user__name" id="headerNameDash"></div>
+              </div>
+            </div>
+          </div>
+          <div class="datetime-card" aria-live="polite">
+            <time class="datetime-card__date" id="currentDate"></time>
+            <time class="datetime-card__time" id="currentTime"></time>
+          </div>
+        </header>
+
+        <div class="quote-card" aria-live="polite">
+          <p class="quote-card__text" id="quoteText"></p>
+          <p class="quote-card__author" id="quoteAuthor"></p>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="stat-card">
+            <h2 class="stat-card__label">Due today</h2>
+            <p class="stat-card__value" id="statToday">0</p>
+          </article>
+          <article class="stat-card">
+            <h2 class="stat-card__label">Complete today</h2>
+            <p class="stat-card__value" id="statDone">0</p>
+          </article>
+          <article class="stat-card stat-card--overdue-stat">
+            <h2 class="stat-card__label">Overdue</h2>
+            <p class="stat-card__value" id="statOverdue">0</p>
+          </article>
+        </div>
+
+        <div class="panel" id="groupSummaryPanel" hidden>
+          <div class="panel__head">
+            <h2 class="panel__title">Your group</h2>
+          </div>
+          <p class="panel__hint" id="groupSummaryText"></p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title">Add a task</h2>
+          <p class="panel__hint" id="addTaskBlocked" hidden></p>
+          <div id="taskFormDashWrap">
+          <p class="panel__hint">
+            Saved under <strong id="addTaskProfileHint"></strong>.<span id="addTaskScopeHint"></span>
+          </p>
+          <form class="task-form" id="taskFormDash" novalidate>
+            <div class="task-form__row">
+              <label class="field">
+                <span class="field__label">Title</span>
+                <input type="text" name="title" class="field__input" placeholder="e.g. Read Chapter 5" required maxlength="120" />
+              </label>
+              <label class="field">
+                <span class="field__label">Subject</span>
+                <input type="text" name="subject" class="field__input" placeholder="e.g. Biology" required maxlength="60" />
+              </label>
+            </div>
+            <div class="task-form__row">
+              <label class="field">
+                <span class="field__label">Deadline (date)</span>
+                <input type="date" name="deadline" class="field__input" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Due time <span class="field__optional">(optional)</span></span>
+                <input type="time" name="deadlineTime" class="field__input" />
+              </label>
+            </div>
+            <button type="submit" class="btn btn--primary">Add task</button>
+          </form>
+          </div>
+        </div>
+
+        <div class="progress-layout">
+          <article class="progress-ring-card">
+            <div class="progress-ring" role="img" aria-label="Your completion progress today">
+              <svg viewBox="0 0 120 120" class="progress-ring__svg" aria-hidden="true">
+                <circle class="progress-ring__track" cx="60" cy="60" r="52" />
+                <circle class="progress-ring__fill" id="progressRingFill" cx="60" cy="60" r="52" />
+              </svg>
+              <div class="progress-ring__label">
+                <span class="progress-ring__pct" id="progressPct">0%</span>
+                <span class="progress-ring__sub">today</span>
+              </div>
+            </div>
+            <p class="progress-summary" id="progressSummary">0 of 0 completed today (this profile)</p>
+          </article>
+          <div class="panel panel--flush">
+            <h2 class="panel__title">Group progress today</h2>
+            <p class="panel__hint">Completed <strong>today</strong> vs total <strong>group</strong> tasks each person created.</p>
+            <div class="member-progress-list" id="memberProgressList"></div>
+            <p class="empty-state" id="memberProgressEmpty" hidden>Join or create a group in Profile to see shared progress.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <h2 class="panel__title">Current tasks</h2>
+            <button type="button" class="link-muted" data-jump="myTasks" style="background: none; border: none; padding: 0; cursor: pointer; font: inherit;">My tasks →</button>
+          </div>
+          <p class="panel__hint" style="margin-top: 0">Incomplete tasks only — completed tasks stay under My Tasks.</p>
+          <ul class="task-list" id="dashboardTaskList"></ul>
+          <p class="empty-state" id="dashboardEmpty" hidden>No current tasks.</p>
+        </div>
+      </section>
+
+      <!-- My tasks -->
+      <section class="view" id="view-myTasks" aria-labelledby="my-heading" hidden>
+        <header class="page-header">
+          <div class="page-header__main">
+            <div class="page-header__titles">
+              <h1 class="page-header__title" id="my-heading">My Tasks</h1>
+              <p class="page-header__subtitle">Tasks you added with this profile</p>
+            </div>
+            <div class="header-user" aria-label="Your profile">
+              <div class="header-user__avatar" id="headerAvatarMy"></div>
+              <div class="header-user__text">
+                <div class="header-user__name" id="headerNameMy"></div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="task-sections">
+          <section class="task-section panel panel--flush" aria-labelledby="my-current-heading">
+            <h2 class="task-section__title" id="my-current-heading">Current tasks</h2>
+            <ul class="task-list" id="myTaskListCurrent"></ul>
+            <p class="empty-state task-section__empty" id="myEmptyCurrent" hidden>No current tasks.</p>
+          </section>
+          <section class="task-section panel panel--flush" aria-labelledby="my-completed-heading">
+            <h2 class="task-section__title" id="my-completed-heading">Completed tasks</h2>
+            <ul class="task-list" id="myTaskListCompleted"></ul>
+            <p class="empty-state task-section__empty" id="myEmptyCompleted" hidden>No completed tasks yet.</p>
+          </section>
+        </div>
+        <p class="empty-state" id="myEmpty" hidden>You have not created any tasks yet.</p>
+      </section>
+
+      <!-- Group tasks -->
+      <section class="view" id="view-groupTasks" aria-labelledby="fam-heading" hidden>
+        <header class="page-header">
+          <div class="page-header__main">
+            <div class="page-header__titles">
+              <h1 class="page-header__title" id="fam-heading">Group tasks</h1>
+              <p class="page-header__subtitle" id="groupTasksSubtitle">Shared tasks from your group</p>
+            </div>
+            <div class="header-user" aria-label="Your profile">
+              <div class="header-user__avatar" id="headerAvatarFam"></div>
+              <div class="header-user__text">
+                <div class="header-user__name" id="headerNameFam"></div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="panel" id="groupTasksNoGroup" hidden>
+          <h2 class="panel__title">No group yet</h2>
+          <p class="panel__hint">Create a group and add members from <strong>Profile</strong>.</p>
+          <button type="button" class="btn btn--primary btn--sm" data-jump="profile">Go to Profile</button>
+        </div>
+
+        <div id="groupTasksWithGroup" hidden>
+          <div class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title" style="margin: 0">Filter</h2>
+              <div class="filter-chips" role="tablist" aria-label="Task filter">
+                <button type="button" class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">All group tasks</button>
+                <button type="button" class="filter-chip" data-filter="mine" role="tab" aria-selected="false">Only my tasks</button>
+              </div>
+            </div>
+          </div>
+          <div class="task-sections task-sections--spaced">
+            <section class="task-section panel panel--flush" aria-labelledby="group-current-heading">
+              <h2 class="task-section__title" id="group-current-heading">Current tasks</h2>
+              <ul class="task-list" id="groupTaskListCurrent"></ul>
+              <p class="empty-state task-section__empty" id="groupEmptyCurrent" hidden>No current group tasks.</p>
+            </section>
+            <section class="task-section panel panel--flush" aria-labelledby="group-completed-heading">
+              <h2 class="task-section__title" id="group-completed-heading">Completed tasks</h2>
+              <ul class="task-list" id="groupTaskListCompleted"></ul>
+              <p class="empty-state task-section__empty" id="groupEmptyCompleted" hidden>No completed group tasks yet.</p>
+            </section>
+          </div>
+          <p class="empty-state" id="groupTasksEmpty" hidden>No group tasks yet — add one from the dashboard.</p>
+        </div>
+      </section>
+
+      <!-- Recycle Bin -->
+      <section class="view" id="view-recycleBin" aria-labelledby="recycle-heading" hidden>
+        <header class="page-header">
+          <div class="page-header__main">
+            <div class="page-header__titles">
+              <h1 class="page-header__title" id="recycle-heading">Recycle Bin</h1>
+              <p class="page-header__subtitle">Deleted tasks are removed permanently after 10 days</p>
+            </div>
+            <div class="header-user" aria-label="Your profile">
+              <div class="header-user__avatar" id="headerAvatarRecycle"></div>
+              <div class="header-user__text">
+                <div class="header-user__name" id="headerNameRecycle"></div>
+              </div>
+            </div>
+          </div>
+        </header>
+        <div class="panel">
+          <p class="panel__hint" id="recycleHint">
+            Tasks you delete are kept here until they expire. Use <strong>Delete permanently</strong> to remove one right away.
+          </p>
+          <ul class="task-list" id="recycleTaskList"></ul>
+          <p class="empty-state" id="recycleEmpty" hidden>Recycle bin is empty.</p>
+        </div>
+      </section>
+
+      <!-- Members: groups and profiles in each -->
+      <section class="view" id="view-members" aria-labelledby="mem-heading" hidden>
+        <header class="page-header">
+          <div class="page-header__main">
+            <div class="page-header__titles">
+              <h1 class="page-header__title" id="mem-heading">Members</h1>
+              <p class="page-header__subtitle">Groups and every profile in each group</p>
+            </div>
+            <div class="header-user" aria-label="Your profile">
+              <div class="header-user__avatar" id="headerAvatarMem"></div>
+              <div class="header-user__text">
+                <div class="header-user__name" id="headerNameMem"></div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <p class="panel__hint members-intro">Each row is a group; listed names are <strong>profiles</strong> (not emails).</p>
+        <div class="members-directory" id="membersDirectory"></div>
+        <p class="empty-state" id="membersEmpty" hidden>No groups yet. Create one from Profile.</p>
+      </section>
+
+      <!-- Leaderboard: profiles ranked by completed group tasks -->
+      <section class="view" id="view-leaderboard" aria-labelledby="lb-heading" hidden>
+        <header class="page-header">
+          <div class="page-header__main">
+            <div class="page-header__titles">
+              <h1 class="page-header__title" id="lb-heading">Leaderboard</h1>
+              <p class="page-header__subtitle">Fair scores: completion rate, on-time tasks &amp; daily streaks</p>
+            </div>
+            <div class="header-user" aria-label="Your profile">
+              <div class="header-user__avatar" id="headerAvatarLb"></div>
+              <div class="header-user__text">
+                <div class="header-user__name" id="headerNameLb"></div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <p class="panel__hint leaderboard-intro">
+          Score = (completion % × 0.5) + (on-time tasks × 3) + (streak × 5). Higher is better. Ties use name order.
+        </p>
+
+        <div class="leaderboard-wrap" id="leaderboardPanel" hidden>
+          <div class="leaderboard-podium" id="leaderboardPodium" hidden aria-label="Top three"></div>
+          <div class="panel leaderboard-full">
+            <h2 class="panel__title">Full leaderboard</h2>
+            <ol class="leaderboard-list" id="leaderboardList"></ol>
+          </div>
+        </div>
+        <p class="empty-state" id="leaderboardEmpty" hidden>Join a group in Profile to see the leaderboard.</p>
+      </section>
+
+      <!-- Switch profile -->
+      <section class="view" id="view-switchProfile" aria-labelledby="switch-heading" hidden>
+        <header class="page-header">
+          <div class="page-header__main">
+            <div class="page-header__titles">
+              <h1 class="page-header__title" id="switch-heading">Switch Profile</h1>
+              <p class="page-header__subtitle">Pick another profile without leaving this page</p>
+            </div>
+            <div class="header-user" aria-label="Your profile">
+              <div class="header-user__avatar" id="headerAvatarSwitch"></div>
+              <div class="header-user__text">
+                <div class="header-user__name" id="headerNameSwitch"></div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="panel">
+          <h2 class="panel__title">Your profiles</h2>
+          <p class="panel__hint">Current profile is highlighted. Click any profile to switch instantly.</p>
+          <div class="switch-profile-grid" id="switchProfileGrid"></div>
+          <p class="empty-state" id="switchProfileEmpty" hidden>No profiles found.</p>
+        </div>
+      </section>
+
+      <!-- Profile -->
+      <section class="view" id="view-profile" aria-labelledby="prof-heading" hidden>
+        <header class="page-header">
+          <div class="page-header__main">
+            <div class="page-header__titles">
+              <h1 class="page-header__title" id="prof-heading">Profile</h1>
+              <p class="page-header__subtitle">Update your details and manage your group</p>
+            </div>
+            <div class="header-user" aria-label="Your profile">
+              <div class="header-user__avatar" id="headerAvatarProf"></div>
+              <div class="header-user__text">
+                <div class="header-user__name" id="headerNameProf"></div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="profile-grid">
+          <div class="panel profile-stack">
+            <h2 class="panel__title">Active profile</h2>
+            <p class="panel__hint">Name and avatar for the profile you’re using now.</p>
+            <form id="profileForm">
+              <label class="field">
+                <span class="field__label">Display name</span>
+                <input type="text" name="name" class="field__input" id="profileName" required maxlength="80" />
+              </label>
+              <span class="avatar-picker__label">Avatar</span>
+              <div class="avatar-picker__grid" id="profileAvatarGrid" style="margin-bottom: 1rem"></div>
+              <input type="hidden" name="avatar" id="profileAvatarInput" />
+              <button type="submit" class="btn btn--primary">Save profile</button>
+            </form>
+            <p class="panel__hint" id="profileSaveMsg" hidden></p>
+
+            <hr class="profile-divider" />
+
+            <h2 class="panel__title">Change login code</h2>
+            <p class="panel__hint">Enter your current code, then a new 6-digit code twice.</p>
+            <div class="profile-change-pin">
+              <label class="field">
+                <span class="field__label">Current code</span>
+                <input
+                  type="password"
+                  id="changePinCurrent"
+                  class="field__input profile-pin-input"
+                  inputmode="numeric"
+                  maxlength="6"
+                  autocomplete="off"
+                  placeholder="••••••"
+                />
+              </label>
+              <label class="field">
+                <span class="field__label">New code</span>
+                <input
+                  type="password"
+                  id="changePinNew"
+                  class="field__input profile-pin-input"
+                  inputmode="numeric"
+                  maxlength="6"
+                  autocomplete="off"
+                  placeholder="••••••"
+                />
+              </label>
+              <label class="field">
+                <span class="field__label">Confirm new code</span>
+                <input
+                  type="password"
+                  id="changePinConfirm"
+                  class="field__input profile-pin-input"
+                  inputmode="numeric"
+                  maxlength="6"
+                  autocomplete="off"
+                  placeholder="••••••"
+                />
+              </label>
+              <button type="button" class="btn btn--primary" id="btnSaveLoginCode">Update login code</button>
+            </div>
+            <p class="panel__hint" id="changePinMsg" hidden></p>
+
+            <hr class="profile-divider" />
+
+            <h2 class="panel__title">Add profile</h2>
+            <p class="panel__hint">Create another profile for this account (6-digit login code required).</p>
+            <form id="addProfileFormInProfile">
+              <label class="field">
+                <span class="field__label">Profile name</span>
+                <input type="text" name="name" class="field__input" id="newProfileNameInProfile" required maxlength="80" />
+              </label>
+              <label class="field">
+                <span class="field__label">Login code (6 digits)</span>
+                <input
+                  type="password"
+                  id="newProfilePinInProfile"
+                  class="field__input profile-pin-input"
+                  inputmode="numeric"
+                  maxlength="6"
+                  required
+                  autocomplete="off"
+                  placeholder="••••••"
+                />
+              </label>
+              <label class="field">
+                <span class="field__label">Confirm code</span>
+                <input
+                  type="password"
+                  id="newProfilePinConfirmInProfile"
+                  class="field__input profile-pin-input"
+                  inputmode="numeric"
+                  maxlength="6"
+                  required
+                  autocomplete="off"
+                  placeholder="••••••"
+                />
+              </label>
+              <span class="avatar-picker__label">Avatar</span>
+              <div class="avatar-picker__grid" id="newProfileAvatarGridInProfile" style="margin-bottom: 1rem"></div>
+              <input type="hidden" name="avatar" id="newProfileAvatarInputInProfile" />
+              <button type="submit" class="btn btn--ghost">Add profile</button>
+            </form>
+            <p class="panel__hint" id="profileAddMsg" hidden></p>
+          </div>
+
+          <div class="panel profile-stack">
+            <h2 class="panel__title">Group</h2>
+            <div id="profileGroupIn" hidden>
+              <p class="panel__hint">You are in <strong id="profileGroupName"></strong>.</p>
+              <p class="panel__hint" id="profileMemberCount"></p>
+              <div class="group-actions" style="margin-top: 1rem">
+                <label class="field">
+                  <span class="field__label">Add member</span>
+                  <select class="field__input" id="addMemberUserSelect" aria-label="Choose account to add">
+                    <option value="">Select a registered account…</option>
+                  </select>
+                </label>
+                <button type="button" class="btn btn--primary btn--sm" id="btnAddMember" style="margin-top: 0.5rem">Add to group</button>
+              </div>
+              <p class="panel__hint" id="addMemberHint" style="margin-top: 0.75rem"></p>
+              <div class="group-actions" style="margin-top: 1rem">
+                <button type="button" class="btn btn--danger btn--sm" id="btnLeaveGroup">Leave group</button>
+              </div>
+            </div>
+            <div id="profileGroupOut">
+              <p class="panel__hint">Create a group, then add other accounts that are registered on this device.</p>
+              <label class="field">
+                <span class="field__label">New group name</span>
+                <input type="text" class="field__input" id="createGroupName" placeholder="e.g. Study crew" maxlength="60" />
+              </label>
+              <div class="group-actions">
+                <button type="button" class="btn btn--primary btn--sm" id="btnCreateGroup">Create group</button>
+              </div>
+            </div>
+            <p class="auth-error" id="profileGroupErr" style="margin-top: 1rem" hidden></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="recycleDeleteConfirmBackdrop"
+      class="confirm-modal-backdrop"
+      hidden
+      aria-hidden="true"
+    >
+      <div
+        class="confirm-modal"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="recycleDeleteConfirmTitle"
+        aria-describedby="recycleDeleteConfirmText"
+      >
+        <h2 id="recycleDeleteConfirmTitle" class="confirm-modal__title">Delete permanently?</h2>
+        <p id="recycleDeleteConfirmText" class="confirm-modal__text">
+          Are you sure you want to delete this task as it will be permanently deleted?
+        </p>
+        <div class="confirm-modal__actions">
+          <button type="button" class="btn btn--ghost" id="recycleDeleteCancel">Cancel</button>
+          <button type="button" class="btn btn--danger" id="recycleDeleteConfirmBtn">Delete permanently</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

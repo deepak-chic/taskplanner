@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who’s studying? — Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/profiles.css" />
+</head>
+<body class="profiles-body">
+  <div class="profiles-page">
+    <header class="profiles-header">
+      <h1 class="profiles-header__title">Who’s studying?</h1>
+      <p class="profiles-header__sub">Choose a profile or create a new one.</p>
+      <p class="profiles-header__account" id="profilesAccountEmail"></p>
+    </header>
+
+    <div class="profiles-error" id="profilesError" hidden></div>
+
+    <div id="profilePinBackdrop" class="profile-lock-backdrop" hidden aria-hidden="true">
+      <div
+        class="profile-lock-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profilePinTitle"
+      >
+        <h2 class="profile-lock-title" id="profilePinTitle">Login code</h2>
+        <p class="profile-lock-sub" id="profilePinSub"></p>
+        <label class="field profile-lock-field">
+          <span class="field__label" id="profilePinLabel">6-digit code</span>
+          <input
+            type="password"
+            id="profilePinInput"
+            class="field__input profile-pin-input"
+            inputmode="numeric"
+            maxlength="6"
+            autocomplete="one-time-code"
+            aria-describedby="profilePinHint"
+          />
+        </label>
+        <p class="profile-lock-hint" id="profilePinHint">Numbers only.</p>
+        <div class="profiles-error profile-lock-error" id="profilePinModalErr" hidden></div>
+        <div class="profile-lock-actions">
+          <button
+            type="button"
+            class="btn btn--ghost profile-lock-cancel"
+            id="profilePinCancel"
+          >
+            Back to profiles
+          </button>
+          <button type="button" class="btn btn--primary" id="profilePinSubmit">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="profiles-grid" id="profilesGrid" role="list"></div>
+
+    <section class="profiles-add" aria-labelledby="add-profile-title">
+      <h2 class="profiles-add__title" id="add-profile-title">Add profile</h2>
+      <form id="addProfileForm" class="auth-form" style="margin: 0">
+        <div class="profiles-add__row">
+          <label class="field" style="margin: 0">
+            <span class="field__label">Profile name</span>
+            <input type="text" name="name" class="field__input" required maxlength="40" placeholder="e.g. Sam" autocomplete="nickname" />
+          </label>
+          <button type="submit" class="btn btn--primary">Create profile</button>
+        </div>
+        <div class="profiles-add__pin-row">
+          <label class="field" style="margin: 0">
+            <span class="field__label">Login code (6 digits)</span>
+            <input
+              type="password"
+              name="profilePin"
+              class="field__input profile-pin-input"
+              inputmode="numeric"
+              maxlength="6"
+              minlength="6"
+              required
+              autocomplete="off"
+              placeholder="••••••"
+            />
+          </label>
+          <label class="field" style="margin: 0">
+            <span class="field__label">Confirm code</span>
+            <input
+              type="password"
+              name="profilePinConfirm"
+              class="field__input profile-pin-input"
+              inputmode="numeric"
+              maxlength="6"
+              minlength="6"
+              required
+              autocomplete="off"
+              placeholder="••••••"
+            />
+          </label>
+        </div>
+        <div class="field" style="margin-top: 1rem; margin-bottom: 0">
+          <span class="avatar-picker__label">Avatar</span>
+          <div class="avatar-picker__grid" id="newProfileAvatarGrid" role="group" aria-label="New profile avatar"></div>
+          <input type="hidden" name="avatar" id="newProfileAvatar" value="📚" />
+        </div>
+      </form>
+    </section>
+
+    <footer class="profiles-footer">
+      <button type="button" class="link-like" id="profilesSignOut">Sign out</button>
+    </footer>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/profiles.js"></script>
+</body>
+</html>

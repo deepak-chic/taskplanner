@@ -1,0 +1,313 @@
+/* Profile picker — Netflix-inspired layout, Notion-style light UI */
+body.profiles-body {
+  min-height: 100dvh;
+  margin: 0;
+  font-family: var(--font);
+  background: linear-gradient(160deg, #e8f0f8 0%, #eef4fb 50%, #f0eef8 100%);
+  color: var(--text);
+}
+
+.profiles-page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+}
+
+.profiles-header {
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.profiles-header__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.profiles-header__sub {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.profiles-header__account {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1.25rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.profile-tile {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: center;
+  border-radius: var(--radius);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.profile-tile:hover {
+  transform: translateY(-4px);
+}
+
+.profile-tile:hover .profile-tile__avatar-wrap {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(91, 141, 239, 0.45);
+}
+
+.profile-tile__avatar-wrap {
+  aspect-ratio: 1;
+  max-width: 120px;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.25rem;
+  line-height: 1;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.profile-tile__name {
+  margin: 0.65rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.profile-tile:focus-visible {
+  outline: none;
+}
+
+.profile-tile:focus-visible .profile-tile__avatar-wrap {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.profiles-add {
+  background: var(--bg-card);
+  border: 1px dashed rgba(91, 141, 239, 0.45);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.profiles-add__title {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.profiles-add__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: end;
+}
+
+.profiles-add__pin-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 560px) {
+  .profiles-add__row {
+    grid-template-columns: 1fr;
+  }
+  .profiles-add__pin-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profile-pin-input {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2em;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.profile-lock-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vh, 2rem) 1.25rem;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Author `display: flex` above overrides the `hidden` attribute in many browsers; force closed state. */
+.profile-lock-backdrop[hidden] {
+  display: none !important;
+}
+
+.profile-lock-modal {
+  width: 100%;
+  max-width: 380px;
+  flex-shrink: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.35rem;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  z-index: 1;
+}
+
+.profile-lock-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.profile-lock-sub {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.profile-lock-field {
+  margin-bottom: 0.75rem;
+}
+
+.profile-lock-hint {
+  margin: -0.35rem 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.profile-lock-error {
+  margin-top: 0.5rem;
+}
+
+.profile-lock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.profile-lock-actions .btn {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(91, 141, 239, 0.25);
+  position: relative;
+  z-index: 2;
+}
+
+/* profiles.html does not load app.css — ghost button must be styled here */
+.btn--ghost {
+  background: #f1f5f9;
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.btn--ghost:hover {
+  background: #e2e8f0;
+  color: var(--text);
+}
+
+.btn--ghost:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.profile-lock-cancel {
+  flex: 0 0 auto;
+  min-width: 10.5rem;
+}
+
+/* Set login code page — back control (real button, not # link) */
+.set-code-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.set-code-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--accent);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.set-code-back-btn:hover {
+  color: var(--accent-hover);
+}
+
+.set-code-back-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.profiles-footer {
+  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.profiles-footer a,
+.profiles-footer button.link-like {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+}
+
+.profiles-footer a:hover,
+.profiles-footer button.link-like:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.profiles-error {
+  background: var(--danger-soft);
+  color: #8a4040;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}

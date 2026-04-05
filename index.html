@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Study Planner</title>
+  <script src="js/storage.js"></script>
+  <script>
+    /* Route returning users to the app; everyone else to login. */
+    (function () {
+      if (window.SSPStorage && window.SSPStorage.getSessionUserId()) {
+        if (window.SSPStorage.getSessionProfileId()) {
+          window.location.replace("app.html");
+        } else {
+          window.location.replace("profiles.html");
+        }
+      } else {
+        window.location.replace("login.html");
+      }
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=login.html" />
+</head>
+<body>
+  <p style="font-family: system-ui; padding: 1rem">Loading… <a href="login.html">Continue to login</a></p>
+</body>
+</html>

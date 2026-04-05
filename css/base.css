@@ -1,0 +1,54 @@
+/* Shared design tokens + minimal reset (auth + app) */
+:root {
+  --bg-page: #e8f0f8;
+  --bg-sidebar: #f7fafc;
+  --bg-card: #ffffff;
+  --border: rgba(100, 130, 160, 0.18);
+  --text: #1a2b3d;
+  --text-muted: #5c6d80;
+  --accent: #5b8def;
+  --accent-soft: rgba(91, 141, 239, 0.12);
+  --accent-hover: #4a7ae0;
+  --success: #3d9a7a;
+  --success-soft: rgba(61, 154, 122, 0.12);
+  --danger: #e07a7a;
+  --danger-soft: rgba(224, 122, 122, 0.12);
+  --shadow-sm: 0 1px 3px rgba(30, 50, 80, 0.06);
+  --shadow-md: 0 8px 24px rgba(30, 50, 80, 0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font: "DM Sans", system-ui, sans-serif;
+  --sidebar-width: 260px;
+  --transition: 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
